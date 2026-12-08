@@ -35,8 +35,8 @@ public final class LoginEvent implements ResultedEvent<ResultedEvent.ComponentRe
    * Constructs a new {@link LoginEvent}.
    *
    * @param player the player who has completed authentication
-   * @param serverIdHash the server ID hash sent to Mojang for authentication, or {@code null} if the
-   *     connection is in offline-mode
+   * @param serverIdHash the server ID hash sent to Mojang for authentication,
+   *                     or {@code null} if the connection is in offline-mode
    */
   public LoginEvent(Player player, @Nullable String serverIdHash) {
     this.player = Preconditions.checkNotNull(player, "player");
@@ -49,10 +49,14 @@ public final class LoginEvent implements ResultedEvent<ResultedEvent.ComponentRe
   }
 
   /**
-   * Returns the server ID hash that was sent to Mojang to authenticate the player. If the connection
-   * was in offline-mode, this returns {@code null}.
+   * Returns the server ID that was sent to Mojang's session server ({@code hasJoined})
+   * to authenticate the player, or {@code null} if the connection is in offline-mode.
    *
-   * @return the server ID hash that was sent to Mojang to authenticate the player
+   * <p>Treat this as an opaque string and pass it to {@code hasJoined} unchanged. Its format
+   * depends on the client version: a signed SHA-1 hex digest before 26.4, and a base32hex
+   * HMAC digest from 26.4 on.
+   *
+   * @return the server ID sent to Mojang, or {@code null} in offline-mode
    */
   public @Nullable String getServerIdHash() {
     return serverIdHash;
